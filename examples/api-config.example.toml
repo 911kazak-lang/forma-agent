@@ -1,0 +1,8 @@
+model = "your-model"
+model_provider = "compatible"
+
+[model_providers.compatible]
+name = "Compatible Responses API"
+base_url = "https://api.example.com/v1"
+env_key = "FORMA_API_KEY"
+wire_api = "responses"

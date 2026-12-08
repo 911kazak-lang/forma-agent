@@ -1,0 +1,14 @@
+node_modules/
+.build/
+release/
+src/renderer/assets/
+*.log
+.env
+.env.*
+!.env.example
+config.toml
+credentials.dat
+profile.json
+profile.last-good.json
+profile.corrupt*.json
+Forma Agent Data/

@@ -1,0 +1,19 @@
+{
+  "hosted": {
+    "url": "https://api.example.com/v1",
+    "protocol": "responses",
+    "model": "your-model",
+    "envKey": "FORMA_API_KEY"
+  },
+  "custom": {
+    "url": "http://localhost:8080/v1",
+    "protocol": "chat",
+    "model": "my-local-model",
+    "rates": { "input": 0, "cached": 0, "output": 0 }
+  },
+  "mcp": {
+    "name": "Local MCP",
+    "transport": "http",
+    "url": "http://localhost:8081/mcp"
+  }
+}

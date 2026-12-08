@@ -1,0 +1,37 @@
+{
+  "name": "forma-agent",
+  "productName": "Forma Agent",
+  "version": "1.1.0",
+  "description": "A bilingual desktop workspace for AI-assisted development",
+  "private": true,
+  "type": "module",
+  "main": "src/main/index.js",
+  "author": "Forma Agent Contributors",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepare:assets": "node scripts/prepare.js",
+    "start": "node scripts/prepare.js && electron .",
+    "check": "node scripts/check-locales.js",
+    "test": "node --test test/core.test.js test/integrations.test.js test/workflows.test.js",
+    "test:desktop": "node test/desktop.js",
+    "test:installer": "node test/installer.js",
+    "test:live": "node scripts/live.js",
+    "build": "node scripts/prepare.js && node scripts/check-locales.js && electron-builder --win --x64 --publish never && node scripts/release.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "electron-updater": "6.8.11",
+    "js-tiktoken": "1.0.21",
+    "smol-toml": "1.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "5.3.1",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.65.2"
+  }
+}

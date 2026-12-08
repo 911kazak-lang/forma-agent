@@ -1,0 +1,43 @@
+appId: org.formaagent.desktop
+productName: Forma Agent
+artifactName: Forma-Agent-${version}-${arch}.${ext}
+asar: true
+npmRebuild: false
+electronUpdaterCompatibility: '>=2.16'
+directories:
+  output: release
+  buildResources: .build/assets
+files:
+  - src/**
+  - locales/**
+  - docs/USER.*.md
+  - LICENSE
+extraResources:
+  - from: .build/git
+    to: git
+  - from: .build/app-update.yml
+    to: app-update.yml
+win:
+  icon: .build/assets/icon.png
+  executableName: Forma Agent
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  verifyUpdateCodeSignature: true
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  multiLanguageInstaller: true
+  displayLanguageSelector: true
+  installerLanguages: [ru_RU, en_US]
+  language: '1049'
+  differentialPackage: true
+  deleteAppDataOnUninstall: false
+  artifactName: Forma-Agent-Setup-${version}-${arch}.${ext}
+portable:
+  artifactName: Forma-Agent-Portable-${version}-${arch}.${ext}

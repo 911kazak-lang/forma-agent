@@ -1,0 +1,65 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      FORMA_UPDATE_URL: ${{ github.server_url }}/${{ github.repository }}/releases/latest/download
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run prepare:assets
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:installer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forma-agent-windows-x64
+          if-no-files-found: error
+          path: |
+            release/Forma-Agent-Setup-*-x64.exe
+            release/Forma-Agent-Setup-*-x64.exe.blockmap
+            release/Forma-Agent-Portable-*-x64.exe
+            release/latest.yml
+            release/SHA256SUMS.txt
+
+  draft:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: forma-agent-windows-x64
+          path: release
+      - name: Check tag and create draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          test "$GITHUB_REF_NAME" = "v$version"
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            echo "A release already exists for this tag."
+            exit 0
+          fi
+          gh release create "$GITHUB_REF_NAME" release/* --draft --verify-tag --generate-notes --title "Forma Agent $version"
